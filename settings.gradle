@@ -1,0 +1,17 @@
+rootProject.name = 'HotspotBooster'
+
+include ':app'
+
+project(':app').name = 'app'
+
+project(':app').defaultConfig.sourceSets.main.java.srcDirs = ['src/main/java/com/hotspot/gamebooster']
+project(':app').defaultConfig.sourceSets.main.res.srcDirs = ['src/main/res']
+project(':app').defaultConfig.sourceSets.main.res.values.srcDirs = ['src/main/res/values']
+project(':app').defaultConfig.sourceSets.main.res.layout.srcDirs = ['src/main/res/layout']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_anydpi_v26.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_ic_launcher.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_ic_launcher_round.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_mdpi.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_xhdpi.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_xxhdpi.srcDirs = ['src/main/res/mipmap-anydpi-v26']
+project(':app').defaultConfig.sourceSets.main.res.mipmap_xxxhdpi.srcDirs = ['src/main/res/mipmap-anydpi-v26']

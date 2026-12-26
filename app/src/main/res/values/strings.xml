@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hotspot Booster</string>
+    <string name="status_text">🎮 Game Booster Active\nBypass Charging Enabled\n\n(Tap screen to hide text)</string>
+</resources>

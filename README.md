@@ -1,110 +1,250 @@
-# Hotspot Guard (Updated for v2.0)
+<div align="center">
 
-Ultra-lightweight, pure-black (`#000000`) OLED monitor categorized as a game (`android:isGame="true"`, `android:appCategory="game"`) so your phone's built-in Game Booster can enable **Bypass Charging** (Pause USB PD charging) during long mobile hotspot sessions.
+# Hotspot Guard
 
-> **Version note:** The **V2.0** release packages the **v2.2** app build (`versionCode 4`, `versionName "2.2"`). **V1.0** (renamed to **HotspotGuard V1.0**) remains available in the Releases section.
+**Ultra-lightweight, pure-black (`#000000`) OLED monitor that enables OEM Game Booster Bypass Charging during mobile hotspot sessions.**
+
+[![Latest Release](https://img.shields.io/github/v/release/SathvaraYug21/HotspotGuard?label=release&color=00c853)](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/v2.0)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/SathvaraYug21/HotspotGuard/build-apk.yml?branch=main&label=build)](https://github.com/SathvaraYug21/HotspotGuard/actions)
+[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9336)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![Permissions](https://img.shields.io/badge/permissions-zero-blue)](#privacy--security)
+[![Dependencies](https://img.shields.io/badge/runtime%20deps-zero-informational)](#technical-specifications)
+
+[Downloads](#downloads) · [Screenshots](#screenshots) · [How It Works](#how-it-works) · [Setup Guide](#how-to-enable-bypass-charging) · [Brand Guides](#game-booster-setup-by-brand) · [Controls](#controls) · [Build from Source](#building-from-source) · [FAQ](#faq)
+
+</div>
+
+---
+
+## Overview
+
+Running a mobile hotspot for hours while charging heats up your battery and accelerates degradation. Many modern Android phones include **Bypass Charging** (also called *Pause USB PD charging* or *Charge Separation*) — a hardware feature that routes power directly from the charger to the motherboard, bypassing the battery. However, manufacturers restrict this toggle to **games**.
+
+**Hotspot Guard** declares itself as a game (`android:isGame="true"`, `android:appCategory="game"`) while rendering an ultra-minimal, pure-black (`#000000`) OLED monitor with **zero runtime dependencies, zero permissions, and zero background services**.
+
+> [!IMPORTANT]
+> Hotspot Guard triggers and monitors your phone's **built-in** hardware bypass charging feature. It cannot add bypass charging support to devices or chargers that do not support it natively.
+
+---
 
 ## Downloads
 
-| Version | Release Page | Direct APK Download |
-| :--- | :--- | :--- |
-| **HotspotGuard V2.0** *(Latest — build v2.2)* | [V2.0 Release](https://github.com/SathvaraYug21/HotspotBooster/releases/tag/v2.0) | [HotspotGuard-v2.0-debug.apk](https://github.com/SathvaraYug21/HotspotBooster/raw/v2.0/HotspotGuard-v2.0-debug.apk) |
-| **HotspotGuard V1.0** *(Legacy)* | [V1.0 Release](https://github.com/SathvaraYug21/HotspotBooster/releases/tag/Semantic_Versioning) | [HotspotBooster.apk](https://github.com/SathvaraYug21/HotspotBooster/releases/download/Semantic_Versioning/HotspotBooster.apk) |
+| Release | Build | Status | Release Page | Direct APK |
+| :--- | :--- | :--- | :--- | :--- |
+| **HotspotGuard V2.0** | `v2.2` (`versionCode 4`) | **Latest** | [View Release](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/v2.0) | [HotspotGuard-v2.0-debug.apk](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0-debug.apk) |
+| **HotspotGuard V1.0** | `v1.0` | Legacy | [View Release](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/Semantic_Versioning) | [HotspotBooster.apk](https://github.com/SathvaraYug21/HotspotGuard/releases/download/Semantic_Versioning/HotspotBooster.apk) |
 
-> You can also download the V2.0 debug and unsigned release APKs from the [GitHub Actions build artifacts](https://github.com/SathvaraYug21/HotspotBooster/actions/runs/52914132402).
->
-> **Upgrading from V1.0?** Because the V2.0 APK is signed with a debug key, Android may ask you to uninstall V1.0 before installing V2.0.
+- **CI Build Artifacts (Debug & Unsigned Release):** [GitHub Actions Run #52914132402](https://github.com/SathvaraYug21/HotspotGuard/actions/runs/52914132402)
 
-## What's New in v2.0 (Build v2.2)
+> [!NOTE]
+> **Upgrading from V1.0?** Because the V2.0 APK is signed with a debug key, Android may reject an in-place update due to a signature mismatch. Uninstall **V1.0** first, then install **V2.0**.
 
-- **Hardened `BypassDetector` Engine & Unit Tests:** Extracted the pure-Kotlin state machine (`BypassDetector.kt`) with JVM JUnit 4 tests (`BypassDetectorTest.kt`), fixed the Samsung µA/mA trickle scaling edge case, and removed the broken `BATTERY_PROPERTY_CHARGE_COUNTER` `0 mA` false-positive guard.
-- **Multi-Table `pass_through` Probe & Diagnostics:** Checks and observes `Settings.System`, `Settings.Global`, and `Settings.Secure` for Samsung `"pass_through"`, reporting the source table (`sys`/`glb`/`sec`) or exception class name in the hidden long-press debug line.
-- **Audible Chimes in Silent / DND:** Switched `BypassSoundPlayer` from `USAGE_NOTIFICATION_EVENT` to `USAGE_MEDIA` and fixed silent commit suppression when returning from full-screen Game Booster settings.
-- **45s Auto-Blackout, OLED Pixel-Shift, Session Timer & TalkBack:** Automatically drops to pure `#000000` blackout after 45 seconds of active bypass, shifts visible UI by 1 dp every 60 seconds to prevent burn-in, tracks local session duration with zero CPU wake-ups during blackout, and updates live TalkBack accessibility labels.
-- **Lifecycle & Touch Fixes:** Deferred lowest refresh-rate lock until window focus, consumed long-presses during blackout mode so pocket presses cannot wake the screen, and removed redundant startup battery IPC reads.
+---
+
+## Screenshots
+
+| Active Bypass Monitor | Game Booster Overlay (Samsung) | Pure Blackout Mode (`#000000`) |
+| :---: | :---: | :---: |
+| ![Active Bypass Monitor](assets/screenshots/active-monitor.png) | ![Samsung Game Booster Overlay](assets/screenshots/game-booster-overlay.png) | ![Pure Blackout Mode](assets/screenshots/blackout-mode.png) |
+| Live battery temperature, `Bypass Charging: Active` status, and session timer on pure black OLED UI. | Recognized as a game by Samsung Game Booster (7 FPS low-power mode & Battery saver active). | Single-tap or 45s auto-blackout for OLED burn-in & pocket touch protection. Double-tap to wake. |
+
+---
+
+## Key Features
+
+- **Zero-Bloat Native Design:** Pure Android Framework (`Activity` + XML Views) and Kotlin stdlib only — no Compose, no third-party SDKs, no network access.
+- **Hardened Multi-Brand Detection Engine:** Pure-Kotlin `BypassDetector` state machine with JVM unit tests (`BypassDetectorTest`), adaptive µA/mA unit normalization, and 2-second debounce filtering to eliminate false flips.
+- **Multi-Table Samsung Probe:** Reads and observes Samsung's `pass_through` flag across `Settings.System`, `Settings.Global`, and `Settings.Secure` with live source-table diagnostics (`sys` / `glb` / `sec`).
+- **OLED Burn-In & Pocket Protection:** Automatically drops to pure `#000000` blackout after **45 seconds** of active bypass, shifts visible UI by **1 dp every 60 seconds**, locks lowest refresh rate on window focus, and ignores long-presses during blackout.
+- **Audible Status Chimes:** Plays confirmation chimes over `USAGE_MEDIA` so state transitions remain audible even in **Silent** or **Do Not Disturb** mode.
+- **Session Tracking & Accessibility:** Displays live active bypass session duration with zero CPU wake-ups during blackout, plus live TalkBack announcements.
+
+---
+
+## How It Works
+
+Hotspot Guard uses a purely event-driven, 3-tier priority pipeline (`BypassProbe` → `BypassDetector`):
+
+```mermaid
+flowchart TD
+    A["Battery Intent / ContentObserver Event"] --> B{"Tier 1: Samsung pass_through == 1?"}
+    B -->|"Yes (plugged & >= 20%)"| E["Active Bypass Candidate"]
+    B -->|"No / Other OEM"| C{"Tier 2: OS Charging Pause?"}
+    C -->|"NOT_CHARGING / DISCHARGING while plugged"| E
+    C -->|"No"| D{"Tier 3: Normalized Trickle Current?"}
+    D -->|"1..150 mA while plugged & < 95%"| E
+    D -->|"No"| F["Inactive Candidate"]
+    E --> G["2s Debounce Filter"]
+    F --> G
+    G -->|"Confirmed"| H["Update UI + USAGE_MEDIA Chime + 45s Auto-Blackout"]
+```
+
+1. **Tier 1 (Samsung):** Checks `pass_through == 1` across `Settings.System`, `Settings.Global`, and `Settings.Secure` while plugged in with battery ≥ 20%.
+2. **Tier 2 (OS Status):** Checks explicit Android pause states (`BATTERY_STATUS_NOT_CHARGING` / `BATTERY_STATUS_DISCHARGING`) while plugged in.
+3. **Tier 3 (Heuristic):** Evaluates normalized trickle current (`1..150 mA`) while plugged in and below 95% battery, automatically handling both `µA` and `mA` kernel reporting quirks (especially on Samsung devices).
+
+---
 
 ## How to Enable Bypass Charging
 
-1. **Install Hotspot Guard** using the V2.0 link above (allow "Install from unknown sources" if prompted).
-2. **Plug in your charger.** Most phones require a compatible **USB PD / PPS fast charger** (often 25W+ on Samsung) and a minimum battery level (commonly **20% or higher**).
+1. **Install Hotspot Guard** using the [V2.0 direct download link](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0-debug.apk) *(allow "Install from unknown sources" if prompted)*.
+2. **Plug in a compatible charger.** Most phones require a **USB PD / PPS fast charger** (e.g., 25W+ on Samsung) and a minimum battery level (typically **≥ 20%**).
 3. **Turn on your Mobile Hotspot.**
-4. **Open Hotspot Guard** (it should trigger your phone's Game Booster / Game Mode automatically).
-   - If your phone does **not** detect it automatically, follow the manual setup steps below.
-5. **Open the Game Booster / Game Mode sidebar or overlay** while Hotspot Guard is on screen.
-6. **Turn on Bypass Charging** (on Samsung, this setting is called **"Pause USB PD charging"**).
-7. **Verify the status:** Hotspot Guard should switch to **`Bypass Charging: Active`**, play a confirmation chime, and start the session timer. After **45 seconds**, the screen automatically fades to pure black (`#000000`) to save power and protect your OLED display.
+4. **Open Hotspot Guard.** Your phone's Game Booster / Game Mode should detect it automatically. *(If not, see [Troubleshooting](#if-your-device-doesnt-detect-hotspot-guard) below.)*
+5. **Open the Game Booster / Game Mode sidebar** while Hotspot Guard is on screen.
+6. **Enable Bypass Charging** *(on Samsung, this is labeled **"Pause USB PD charging"**)*.
+7. **Confirm active status:** Hotspot Guard switches to **`Bypass Charging: Active`**, plays a chime, and starts the session timer. After **45 seconds**, the screen fades to pure `#000000` blackout.
 
-## If Your Device Doesn't Detect Hotspot Guard Automatically
+---
 
-Even though Hotspot Guard declares itself as a game (`android:isGame="true"` and `android:appCategory="game"`), some phones do not auto-add sideloaded apps to their Game Booster. If the Game Booster sidebar does not appear:
+## If Your Device Doesn't Detect Hotspot Guard
 
-1. **Manually add Hotspot Guard to your phone's Game Booster app** (see the brand-by-brand list below).
-2. **Close Hotspot Guard completely** (swipe it away from Recents).
-3. **Launch Hotspot Guard directly from inside your Game Booster / Games app** the first time so the phone applies the game profile.
-4. **Check hardware & charger requirements:**
-   - Make sure the phone is actively plugged in while Hotspot Guard is open.
-   - Try a **USB PD / PPS charger and rated cable** (standard slow/USB-A chargers often hide the Pause USB PD / Bypass Charging option).
-   - Ensure your battery is above your manufacturer's minimum threshold (typically **20%**).
-   - Confirm your phone model and OS version support bypass charging natively — Hotspot Guard triggers and monitors your phone's built-in bypass feature; it cannot add bypass hardware to unsupported devices.
-5. **Optional diagnostics:** While the screen is visible (not in blackout mode), **long-press** anywhere on the screen to toggle the debug diagnostics line showing the detected state and Samsung `pass_through` table (`sys`/`glb`/`sec`).
+Even though the app declares `android:isGame="true"` and `android:appCategory="game"`, some OEM launchers do not auto-add sideloaded apps. Follow this checklist:
 
-## Game Booster Instructions by Phone Brand
+1. **Manually add Hotspot Guard** inside your phone's built-in Game Booster app (see [Brand Guides](#game-booster-setup-by-brand) below).
+2. **Force-close Hotspot Guard** (swipe it away from Recents).
+3. **Launch Hotspot Guard from inside your Game Booster app** the first time so the OEM game profile binds properly.
+4. **Verify charger & battery prerequisites:**
+   - The charger must be actively plugged in *before* opening the Game Booster toggle.
+   - Use a **USB PD / PPS charger and rated cable** — standard USB-A/slow chargers often hide the bypass toggle.
+   - Ensure battery level is above your manufacturer's threshold (commonly **20%**).
+   - Confirm your device model and OS version natively support bypass charging.
+5. **Inspect live diagnostics:** While the UI is visible (not in blackout mode), **long-press anywhere** on the screen to toggle the debug line showing the detected state and Samsung `pass_through` source table (`sys` / `glb` / `sec`) or exception class.
 
-Use your phone brand's own built-in Game Booster / Game Mode app:
+---
 
-### Samsung (One UI)
-- **App:** **Gaming Hub** (formerly Game Launcher) → **Game Booster**
-- **How to add:** Open **Gaming Hub** → tap **⋮** (menu) or **My Games** → **Add games** → select **Hotspot Guard** → **Add**.
-- **How to enable bypass:** Plug in a **PD/PPS charger (25W+ recommended)** with battery **≥ 20%** → open **Hotspot Guard** → open the **Game Booster** panel → tap **Settings (⚙)** → turn on **Pause USB PD charging**.
+## Game Booster Setup by Brand
 
-### OnePlus (OxygenOS)
-- **App:** **Games** (`OnePlus Games`)
-- **How to add:** Open **Games** → tap **⋮** / **Manage games** (or **+**) → enable **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → swipe open the **Game Sidebar** from the top-left/edge → enable **Bypass Charging**.
+| Brand (OS) | Built-In App | How to Add Hotspot Guard | Where to Enable Bypass |
+| :--- | :--- | :--- | :--- |
+| **Samsung** (One UI) | **Gaming Hub** → Game Booster | Gaming Hub → **⋮** / My Games → **Add games** → **Hotspot Guard** | Game Booster panel → **⚙ Settings** → **Pause USB PD charging** |
+| **OnePlus** (OxygenOS) | **Games** (*OnePlus Games*) | Games → **⋮** / **Manage games** (`+`) → **Hotspot Guard** | Swipe **Game Sidebar** → **Bypass Charging** |
+| **realme** (realme UI) | **Games** (*realme Games*) | Games → **⋮** → **Add games** → **Hotspot Guard** | Swipe **Game Toolbar** → **Bypass Charging** |
+| **OPPO** (ColorOS) | **Games** (*OPPO Games*) | Games → **Manage games** (`+`) → **Hotspot Guard** | Swipe **Game Sidebar** → **Bypass Charging** |
+| **iQOO / vivo** (Funtouch / OriginOS) | **Ultra Game Mode** | Settings → **Ultra Game Mode** → **`+`** → **Hotspot Guard** | Swipe **Game Sidebar** → **Bypass Charging** |
+| **Nothing / CMF** (Nothing OS) | **Game Mode** | Settings → **System / Apps** → **Game Mode** → **Add apps** | **Game Overlay** → **Bypass Charging** *(if supported)* |
+| **Motorola** (Moto) | **Moto Games** | Games (or Settings → Moto → Games) → **Add apps** | **Game Toolkit** → **Bypass Charging** *(if supported)* |
+| **Xiaomi / POCO / Redmi / Black Shark** (HyperOS / MIUI) | **Game Turbo** (*Security* app) | Security → **Game Turbo** → **`+`** → **Hotspot Guard** | Swipe **Game Turbo Sidebar** → **Bypass Charging** *(supported models)* |
 
-### realme (realme UI)
-- **App:** **Games** (`realme Games`)
-- **How to add:** Open **Games** → tap **⋮** → **Add games** → select **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → swipe open the **Game Toolbar** → enable **Bypass Charging**.
+<details>
+<summary><b>Other Brands (ASUS, Sony, Infinix/Tecno, Honor/Huawei, Google Pixel)</b></summary>
 
-### OPPO (ColorOS)
-- **App:** **Games** (`OPPO Games`)
-- **How to add:** Open **Games** → tap **Manage games** / **+** → select **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → swipe open the **Game Sidebar** → enable **Bypass Charging**.
-
-### iQOO / vivo (Funtouch OS / OriginOS)
-- **App:** **Ultra Game Mode** (in Settings or the Game Center)
-- **How to add:** Go to **Settings** → **Ultra Game Mode** → **+** (Add games) → select **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → swipe open the **Game Sidebar** → enable **Bypass Charging**.
-
-### Nothing / CMF (Nothing OS)
-- **App:** **Game Mode**
-- **How to add:** Go to **Settings** → **System** (or **Apps**) → **Game Mode** → **Add apps** → select **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → open the **Game Overlay** → enable **Bypass Charging** (if supported by your model/OS).
-
-### Motorola (Moto)
-- **App:** **Moto Games** / **Games** (Game Mode)
-- **How to add:** Open **Games** (or **Settings** → **Moto** → **Games**) → **Add apps** → select **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → open the **Game Toolkit** → enable **Bypass Charging** (if supported).
-
-### Xiaomi / POCO / Redmi / Black Shark (HyperOS / MIUI)
-- **App:** **Game Turbo** (inside the **Security** app)
-- **How to add:** Open **Security** → **Game Turbo** → tap **+** → toggle on **Hotspot Guard**.
-- **How to enable bypass:** Open **Hotspot Guard** → swipe open the **Game Turbo sidebar** → enable **Bypass Charging** (only available on supported models).
-
-### Other Brands
-If your brand is not listed above (for example, **ASUS** Armoury Crate / Game Genie, **Sony** Game Enhancer, **Infinix / Tecno** XArena, **Honor / Huawei** AppAssistant / Game Space, **Google Pixel** Game Dashboard, etc.):
-1. Open your phone's built-in **Game Mode / Game Space / Game Hub** app.
-2. Add **Hotspot Guard** manually to its games list.
+1. Open your device's built-in **Game Space / Game Mode / Game Hub** app (e.g., *Armoury Crate / Game Genie*, *Game Enhancer*, *XArena*, *AppAssistant*, or *Game Dashboard*).
+2. Manually add **Hotspot Guard** to the games list.
 3. Launch **Hotspot Guard** and open the in-game overlay panel.
-4. Enable **Bypass Charging** / **Charge Separation** / **Pause USB Charging** if your device provides it.
+4. Enable **Bypass Charging**, **Charge Separation**, or **Pause USB Charging** if supported by your device firmware.
+
+</details>
+
+---
 
 ## Controls
 
-- **Single-tap (when visible):** Immediately hide the screen into pure `#000000` touch-protection blackout mode.
-- **Double-tap (when in blackout):** Wake the screen back up (within 400 ms).
-- **Auto-blackout:** Automatically enters pure `#000000` mode after **45 seconds** of active bypass charging.
-- **Long-press (when visible):** Toggle the hidden debug diagnostics line (ignored while in blackout to prevent pocket wakes).
-- **OLED burn-in protection:** Shifts visible UI by **1 dp every 60 seconds**.
-- **Audio alerts:** Confirmation chimes use `USAGE_MEDIA` so they remain audible even in Silent / Do Not Disturb mode.
+| Gesture / Trigger | Behavior |
+| :--- | :--- |
+| **Single-tap** *(visible)* | Immediately enters pure `#000000` touch-protection blackout mode. |
+| **Double-tap** *(blackout, within 400 ms)* | Wakes the screen back up. |
+| **Auto-blackout** | Activates automatically **45 seconds** after `Bypass Charging: Active`. |
+| **Long-press** *(visible)* | Toggles the hidden debug diagnostics line (`sys` / `glb` / `sec`). |
+| **Long-press** *(blackout)* | Ignored to prevent accidental pocket wakes. |
+| **OLED pixel-shift** | Shifts visible UI by **1 dp every 60 seconds** to prevent burn-in. |
+| **Audio alerts** | Chimes play on `USAGE_MEDIA` so they stay audible in Silent / DND mode. |
 
+---
+
+## Technical Specifications
+
+| Property | Value |
+| :--- | :--- |
+| **Application ID** | `com.hotspot.gamebooster` |
+| **Current Release / Build** | V2.0 (`versionName "2.2"`, `versionCode 4`) |
+| **Android Compatibility** | Android 8.0+ (`minSdk 26`, `compileSdk 36`, `targetSdk 36`) |
+| **Language & UI** | Kotlin, Pure Android Framework `Activity` + XML Views |
+| **Runtime Dependencies** | None (Kotlin stdlib only) |
+| **Test Dependencies** | JUnit 4 (`4.13.2`, JVM unit tests only) |
+| **Build Toolchain** | JDK 17 · Gradle `8.11.1` · AGP `8.9.1` |
+| **Debug APK Size** | ~850 KB |
+| **Game Categorization** | `android:isGame="true"`, `android:appCategory="game"` |
+
+---
+
+## Privacy & Security
+
+- **Zero Permissions:** No `INTERNET`, location, storage, overlay, or accessibility permissions requested in [`AndroidManifest.xml`](app/src/main/AndroidManifest.xml).
+- **100% Offline:** No analytics, no crash reporting, no ads, no trackers.
+- **No Backup:** `android:allowBackup="false"`.
+- **No Root / No Shizuku Required:** Uses only standard Android framework APIs and read-only system properties.
+
+---
+
+## Building from Source
+
+### Prerequisites
+- **JDK 17** (e.g., Eclipse Temurin)
+- **Android SDK** with **API 36** installed
+- **Gradle 8.11.1** (or use the included Gradle configuration)
+
+### Commands
+
+```bash
+# Clone the repository
+git clone https://github.com/SathvaraYug21/HotspotGuard.git
+cd HotspotGuard
+
+# Run JVM unit tests (BypassDetectorTest)
+gradle testDebugUnitTest
+
+# Build Debug & Unsigned Release APKs
+gradle assembleDebug assembleRelease
+```
+
+Output locations:
+- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
+- Unsigned Release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`
+
+> The CI workflow in [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) automatically runs unit tests and builds both APKs on every push to `main`.
+
+---
+
+## Changelog
+
+### V2.0 (App Build `v2.2`)
+- **Hardened `BypassDetector` Engine & Unit Tests:** Extracted the pure-Kotlin state machine (`BypassDetector.kt`) with JVM JUnit 4 tests (`BypassDetectorTest.kt`), fixed the Samsung µA/mA trickle scaling edge case, and removed the broken `BATTERY_PROPERTY_CHARGE_COUNTER` `0 mA` false-positive guard.
+- **Multi-Table `pass_through` Probe & Diagnostics:** Checks and observes `Settings.System`, `Settings.Global`, and `Settings.Secure` for Samsung `"pass_through"`, reporting the source table (`sys`/`glb`/`sec`) or exception class name in the hidden long-press debug line.
+- **Audible Chimes in Silent / DND:** Switched `BypassSoundPlayer` from `USAGE_NOTIFICATION_EVENT` to `USAGE_MEDIA` and fixed silent commit suppression when returning from full-screen Game Booster settings.
+- **45s Auto-Blackout, OLED Pixel-Shift, Session Timer & TalkBack:** Automatically drops to pure `#000000` blackout after 45 seconds of active bypass, shifts visible UI by 1 dp every 60 seconds, tracks local session duration with zero CPU wake-ups during blackout, and updates live TalkBack labels.
+- **Lifecycle & Touch Fixes:** Deferred lowest refresh-rate lock until window focus, consumed long-presses during blackout mode to prevent pocket wakes, and removed redundant startup battery IPC reads.
+
+### V1.0 (Legacy)
+- Initial release (formerly *HotspotBooster V1.0*) providing Samsung Game Booster bypass triggering with a pitch-black screen. Still available at the [V1.0 Release page](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/Semantic_Versioning).
+
+---
+
+## FAQ
+
+<details>
+<summary><b>Why is "Pause USB PD charging" greyed out or missing on Samsung?</b></summary>
+
+Samsung requires all three conditions simultaneously:
+1. A **USB PD / PPS fast charger** (25W+ recommended) actively plugged in.
+2. Battery level **≥ 20%**.
+3. An app recognized as a game in **Gaming Hub / Game Booster** open in the foreground.
+</details>
+
+<details>
+<summary><b>Does Hotspot Guard drain battery while running?</b></summary>
+
+No — it uses zero background services, zero wake-ups during blackout, pure `#000000` OLED pixels (turned off physically on OLED screens), and requests the lowest supported refresh rate once the window gains focus.
+</details>
+
+<details>
+<summary><b>Can I install V2.0 directly over V1.0?</b></summary>
+
+If Android shows an "App not installed" / signature conflict error, uninstall **HotspotGuard V1.0** first and then install **V2.0**.
+</details>
+
+<details>
+<summary><b>Is the APK safe to install?</b></summary>
+
+Yes — the app requests **zero permissions** in its manifest, contains zero third-party runtime dependencies, and is built transparently via [GitHub Actions](.github/workflows/build-apk.yml). You can inspect the entire source code or build it yourself.
+</details>

@@ -45,7 +45,7 @@ Running a mobile hotspot for hours while charging heats up your battery and acce
 
 | Active Bypass Monitor | Game Booster Overlay (Samsung) | Pure Blackout Mode (`#000000`) |
 | :---: | :---: | :---: |
-| ![Active Bypass Monitor](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3afb1a29-a158-432a-929f-7b831fbcce89/screenshots/active-monitor.png) | ![Samsung Game Booster Overlay](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3afb1a29-a158-432a-929f-7b831fbcce89/screenshots/game-booster-overlay.png) | ![Pure Blackout Mode](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3afb1a29-a158-432a-929f-7b831fbcce89/screenshots/blackout-mode.png) |
+| ![Active Bypass Monitor](assets/screenshots/active-monitor.png) | ![Samsung Game Booster Overlay](assets/screenshots/game-booster-overlay.png) | ![Pure Blackout Mode](assets/screenshots/blackout-mode.png) |
 | Live battery temperature, `Bypass Charging: Active` status, and session timer on pure black OLED UI. | Recognized as a game by Samsung Game Booster (7 FPS low-power mode & Battery saver active). | Single-tap or 45s auto-blackout for OLED burn-in & pocket touch protection. Double-tap to wake. |
 
 ---

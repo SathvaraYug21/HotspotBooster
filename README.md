@@ -6,7 +6,7 @@ Ultra-lightweight, pure-black (`#000000`) OLED monitor categorized as a game (`a
 
 | Version | Release Page | Direct APK Download |
 | :--- | :--- | :--- |
-| **HotspotGuard V2.0** *(Latest — build v2.2)* | [V2.0 Release](https://github.com/SathvaraYug21/HotspotBooster/releases/tag/v2.0) | [HotspotGuard-v2.0-debug.apk](https://github.com/SathvaraYug21/HotspotBooster/raw/v2.0/HotspotGuard-v2.0-debug.apk) |
+| **HotspotGuard V2.0** *(Latest — build v2.2)* | [V2.0 Release](https://github.com/SathvaraYug21/HotspotBooster/releases/tag/v2.0) | [HotspotGuard-v2.0.apk](https://github.com/SathvaraYug21/HotspotBooster/raw/v2.0/HotspotGuard-v2.0-debug.apk) |
 | **HotspotGuard V1.0** *(Legacy)* | [V1.0 Release](https://github.com/SathvaraYug21/HotspotBooster/releases/tag/Semantic_Versioning) | [HotspotBooster.apk](https://github.com/SathvaraYug21/HotspotBooster/releases/download/Semantic_Versioning/HotspotBooster.apk) |
 
 > You can also download the V2.0 debug and unsigned release APKs from the [GitHub Actions build artifacts](https://github.com/SathvaraYug21/HotspotBooster/actions/runs/52914132402).

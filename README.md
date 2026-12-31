@@ -8,9 +8,9 @@
 [![Build Status](https://img.shields.io/github/actions/workflow/status/SathvaraYug21/HotspotGuard/build-apk.yml?branch=main&label=build)](https://github.com/SathvaraYug21/HotspotGuard/actions)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9336)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Permissions](https://img.shields.io/badge/permissions-zero-blue)](#privacy--security)
-[![Dependencies](https://img.shields.io/badge/runtime%20deps-zero-informational)](#technical-specifications)
+[![Dependencies](https://img.shields.io/badge/runtime%20deps-zero-informational)](#key-features)
 
-[Downloads](#downloads) · [Screenshots](#screenshots) · [How It Works](#how-it-works) · [Setup Guide](#how-to-enable-bypass-charging) · [Brand Guides](#game-booster-setup-by-brand) · [Controls](#controls) · [Build from Source](#building-from-source) · [FAQ](#faq)
+[Downloads](#downloads) · [Screenshots](#screenshots) · [Setup Guide](#how-to-enable-bypass-charging) · [Brand Guides](#game-booster-setup-by-brand) · [Controls](#controls) · [FAQ](#faq)
 
 </div>
 
@@ -31,13 +31,13 @@ Running a mobile hotspot for hours while charging heats up your battery and acce
 
 | Release | Build | Status | Release Page | Direct APK |
 | :--- | :--- | :--- | :--- | :--- |
-| **HotspotGuard V2.0** | `v2.2` (`versionCode 4`) | **Latest** | [View Release](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/v2.0) | [HotspotGuard-v2.0-debug.apk](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0-debug.apk) |
+| **HotspotGuard V2.0** | `v2.2` (`versionCode 4`) | **Latest** | [View Release](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/v2.0) | [HotspotGuard-v2.0.apk](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0.apk) |
 | **HotspotGuard V1.0** | `v1.0` | Legacy | [View Release](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/Semantic_Versioning) | [HotspotBooster.apk](https://github.com/SathvaraYug21/HotspotGuard/releases/download/Semantic_Versioning/HotspotBooster.apk) |
 
-- **CI Build Artifacts (Debug & Unsigned Release):** [GitHub Actions Run #52914132402](https://github.com/SathvaraYug21/HotspotGuard/actions/runs/52914132402)
+- **CI Build Artifacts:** [GitHub Actions Run #52914132402](https://github.com/SathvaraYug21/HotspotGuard/actions/runs/52914132402)
 
 > [!NOTE]
-> **Upgrading from V1.0?** Because the V2.0 APK is signed with a debug key, Android may reject an in-place update due to a signature mismatch. Uninstall **V1.0** first, then install **V2.0**.
+> **Upgrading from V1.0?** If Android rejects an in-place update due to a signature mismatch, uninstall **V1.0** first, then install **V2.0**.
 
 ---
 
@@ -61,33 +61,9 @@ Running a mobile hotspot for hours while charging heats up your battery and acce
 
 ---
 
-## How It Works
-
-Hotspot Guard uses a purely event-driven, 3-tier priority pipeline (`BypassProbe` → `BypassDetector`):
-
-```mermaid
-flowchart TD
-    A["Battery Intent / ContentObserver Event"] --> B{"Tier 1: Samsung pass_through == 1?"}
-    B -->|"Yes (plugged & >= 20%)"| E["Active Bypass Candidate"]
-    B -->|"No / Other OEM"| C{"Tier 2: OS Charging Pause?"}
-    C -->|"NOT_CHARGING / DISCHARGING while plugged"| E
-    C -->|"No"| D{"Tier 3: Normalized Trickle Current?"}
-    D -->|"1..150 mA while plugged & < 95%"| E
-    D -->|"No"| F["Inactive Candidate"]
-    E --> G["2s Debounce Filter"]
-    F --> G
-    G -->|"Confirmed"| H["Update UI + USAGE_MEDIA Chime + 45s Auto-Blackout"]
-```
-
-1. **Tier 1 (Samsung):** Checks `pass_through == 1` across `Settings.System`, `Settings.Global`, and `Settings.Secure` while plugged in with battery ≥ 20%.
-2. **Tier 2 (OS Status):** Checks explicit Android pause states (`BATTERY_STATUS_NOT_CHARGING` / `BATTERY_STATUS_DISCHARGING`) while plugged in.
-3. **Tier 3 (Heuristic):** Evaluates normalized trickle current (`1..150 mA`) while plugged in and below 95% battery, automatically handling both `µA` and `mA` kernel reporting quirks (especially on Samsung devices).
-
----
-
 ## How to Enable Bypass Charging
 
-1. **Install Hotspot Guard** using the [V2.0 direct download link](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0-debug.apk) *(allow "Install from unknown sources" if prompted)*.
+1. **Install Hotspot Guard** using the [V2.0 direct download link](https://github.com/SathvaraYug21/HotspotGuard/raw/v2.0/HotspotGuard-v2.0.apk) *(allow "Install from unknown sources" if prompted)*.
 2. **Plug in a compatible charger.** Most phones require a **USB PD / PPS fast charger** (e.g., 25W+ on Samsung) and a minimum battery level (typically **≥ 20%**).
 3. **Turn on your Mobile Hotspot.**
 4. **Open Hotspot Guard.** Your phone's Game Booster / Game Mode should detect it automatically. *(If not, see [Troubleshooting](#if-your-device-doesnt-detect-hotspot-guard) below.)*
@@ -109,7 +85,7 @@ Even though the app declares `android:isGame="true"` and `android:appCategory="g
    - Use a **USB PD / PPS charger and rated cable** — standard USB-A/slow chargers often hide the bypass toggle.
    - Ensure battery level is above your manufacturer's threshold (commonly **20%**).
    - Confirm your device model and OS version natively support bypass charging.
-5. **Inspect live diagnostics:** While the UI is visible (not in blackout mode), **long-press anywhere** on the screen to toggle the debug line showing the detected state and Samsung `pass_through` source table (`sys` / `glb` / `sec`) or exception class.
+5. **Inspect live diagnostics:** While the UI is visible (not in blackout mode), **long-press anywhere** on the screen to toggle the diagnostics line showing the detected state and Samsung `pass_through` source table (`sys` / `glb` / `sec`) or exception class.
 
 ---
 
@@ -145,26 +121,10 @@ Even though the app declares `android:isGame="true"` and `android:appCategory="g
 | **Single-tap** *(visible)* | Immediately enters pure `#000000` touch-protection blackout mode. |
 | **Double-tap** *(blackout, within 400 ms)* | Wakes the screen back up. |
 | **Auto-blackout** | Activates automatically **45 seconds** after `Bypass Charging: Active`. |
-| **Long-press** *(visible)* | Toggles the hidden debug diagnostics line (`sys` / `glb` / `sec`). |
+| **Long-press** *(visible)* | Toggles the hidden diagnostics line (`sys` / `glb` / `sec`). |
 | **Long-press** *(blackout)* | Ignored to prevent accidental pocket wakes. |
 | **OLED pixel-shift** | Shifts visible UI by **1 dp every 60 seconds** to prevent burn-in. |
 | **Audio alerts** | Chimes play on `USAGE_MEDIA` so they stay audible in Silent / DND mode. |
-
----
-
-## Technical Specifications
-
-| Property | Value |
-| :--- | :--- |
-| **Application ID** | `com.hotspot.gamebooster` |
-| **Current Release / Build** | V2.0 (`versionName "2.2"`, `versionCode 4`) |
-| **Android Compatibility** | Android 8.0+ (`minSdk 26`, `compileSdk 36`, `targetSdk 36`) |
-| **Language & UI** | Kotlin, Pure Android Framework `Activity` + XML Views |
-| **Runtime Dependencies** | None (Kotlin stdlib only) |
-| **Test Dependencies** | JUnit 4 (`4.13.2`, JVM unit tests only) |
-| **Build Toolchain** | JDK 17 · Gradle `8.11.1` · AGP `8.9.1` |
-| **Debug APK Size** | ~850 KB |
-| **Game Categorization** | `android:isGame="true"`, `android:appCategory="game"` |
 
 ---
 
@@ -177,40 +137,11 @@ Even though the app declares `android:isGame="true"` and `android:appCategory="g
 
 ---
 
-## Building from Source
-
-### Prerequisites
-- **JDK 17** (e.g., Eclipse Temurin)
-- **Android SDK** with **API 36** installed
-- **Gradle 8.11.1** (or use the included Gradle configuration)
-
-### Commands
-
-```bash
-# Clone the repository
-git clone https://github.com/SathvaraYug21/HotspotGuard.git
-cd HotspotGuard
-
-# Run JVM unit tests (BypassDetectorTest)
-gradle testDebugUnitTest
-
-# Build Debug & Unsigned Release APKs
-gradle assembleDebug assembleRelease
-```
-
-Output locations:
-- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
-- Unsigned Release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`
-
-> The CI workflow in [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) automatically runs unit tests and builds both APKs on every push to `main`.
-
----
-
 ## Changelog
 
 ### V2.0 (App Build `v2.2`)
 - **Hardened `BypassDetector` Engine & Unit Tests:** Extracted the pure-Kotlin state machine (`BypassDetector.kt`) with JVM JUnit 4 tests (`BypassDetectorTest.kt`), fixed the Samsung µA/mA trickle scaling edge case, and removed the broken `BATTERY_PROPERTY_CHARGE_COUNTER` `0 mA` false-positive guard.
-- **Multi-Table `pass_through` Probe & Diagnostics:** Checks and observes `Settings.System`, `Settings.Global`, and `Settings.Secure` for Samsung `"pass_through"`, reporting the source table (`sys`/`glb`/`sec`) or exception class name in the hidden long-press debug line.
+- **Multi-Table `pass_through` Probe & Diagnostics:** Checks and observes `Settings.System`, `Settings.Global`, and `Settings.Secure` for Samsung `"pass_through"`, reporting the source table (`sys`/`glb`/`sec`) or exception class name in the hidden long-press diagnostics line.
 - **Audible Chimes in Silent / DND:** Switched `BypassSoundPlayer` from `USAGE_NOTIFICATION_EVENT` to `USAGE_MEDIA` and fixed silent commit suppression when returning from full-screen Game Booster settings.
 - **45s Auto-Blackout, OLED Pixel-Shift, Session Timer & TalkBack:** Automatically drops to pure `#000000` blackout after 45 seconds of active bypass, shifts visible UI by 1 dp every 60 seconds, tracks local session duration with zero CPU wake-ups during blackout, and updates live TalkBack labels.
 - **Lifecycle & Touch Fixes:** Deferred lowest refresh-rate lock until window focus, consumed long-presses during blackout mode to prevent pocket wakes, and removed redundant startup battery IPC reads.
@@ -246,5 +177,11 @@ If Android shows an "App not installed" / signature conflict error, uninstall **
 <details>
 <summary><b>Is the APK safe to install?</b></summary>
 
-Yes — the app requests **zero permissions** in its manifest, contains zero third-party runtime dependencies, and is built transparently via [GitHub Actions](.github/workflows/build-apk.yml). You can inspect the entire source code or build it yourself.
+Yes — the app requests **zero permissions** in its manifest, contains zero third-party runtime dependencies, and is built transparently via [GitHub Actions](.github/workflows/build-apk.yml).
 </details>
+
+---
+
+<p align="center">
+  <img src="assets/logo.svg" alt="Hotspot Guard App Logo" width="180" />
+</p>

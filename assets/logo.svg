@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Rounded squircle background matching the app icon -->
+  <rect x="24" y="24" width="464" height="464" rx="128" ry="128" fill="#111111" stroke="#2A2A2A" stroke-width="6"/>
+
+  <!-- Outer signal arc -->
+  <path d="M 122 252 A 134 134 0 0 1 390 252" fill="none" stroke="#00B853" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Inner signal arc -->
+  <path d="M 176 252 A 80 80 0 0 1 336 252" fill="none" stroke="#00B853" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Antenna stem -->
+  <line x1="256" y1="292" x2="256" y2="392" stroke="#D8D8D8" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Center dot -->
+  <circle cx="256" cy="252" r="24" fill="#00B853"/>
+</svg>

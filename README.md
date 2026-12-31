@@ -2,8 +2,6 @@
 
 Ultra-lightweight, pure-black (`#000000`) OLED monitor categorized as a game (`android:isGame="true"`, `android:appCategory="game"`) so your phone's built-in Game Booster can enable **Bypass Charging** (Pause USB PD charging) during long mobile hotspot sessions.
 
-> **Version note:** The **V2.0** release packages the **v2.2** app build (`versionCode 4`, `versionName "2.2"`). **V1.0** (renamed to **HotspotGuard V1.0**) remains available in the Releases section.
-
 ## Downloads
 
 | Version | Release Page | Direct APK Download |

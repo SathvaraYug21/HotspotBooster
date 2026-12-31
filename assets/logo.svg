@@ -1,16 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Rounded squircle background matching the app icon -->
-  <rect x="24" y="24" width="464" height="464" rx="128" ry="128" fill="#111111" stroke="#2A2A2A" stroke-width="6"/>
-
-  <!-- Outer signal arc -->
-  <path d="M 122 252 A 134 134 0 0 1 390 252" fill="none" stroke="#00B853" stroke-width="26" stroke-linecap="round"/>
-
-  <!-- Inner signal arc -->
-  <path d="M 176 252 A 80 80 0 0 1 336 252" fill="none" stroke="#00B853" stroke-width="26" stroke-linecap="round"/>
-
-  <!-- Antenna stem -->
-  <line x1="256" y1="292" x2="256" y2="392" stroke="#D8D8D8" stroke-width="26" stroke-linecap="round"/>
-
-  <!-- Center dot -->
-  <circle cx="256" cy="252" r="24" fill="#00B853"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="216" height="216" role="img" aria-label="Hotspot Guard v2.0 Logo">
+  <rect x="2" y="2" width="104" height="104" rx="24" fill="#0A0A0A" stroke="#222222" stroke-width="2" />
+  <path d="M30,52 A24,24 0 0,1 78,52" fill="none" stroke="#00C853" stroke-width="6.2" stroke-linecap="round" />
+  <path d="M39,54 A15,15 0 0,1 69,54" fill="none" stroke="#00C853" stroke-width="6.2" stroke-linecap="round" />
+  <path d="M54,49.5 A5.5,5.5 0 1,0 54,60.5 A5.5,5.5 0 1,0 54,49.5 Z" fill="#00C853" />
+  <path d="M54,64 L54,80" fill="none" stroke="#E6E6E6" stroke-width="6.2" stroke-linecap="round" />
 </svg>

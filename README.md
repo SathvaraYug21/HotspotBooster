@@ -2,6 +2,10 @@
 
 # Hotspot Guard
 
+<p align="center">
+  <img src="assets/logo.svg" alt="Hotspot Guard App Logo" width="120" />
+</p>
+
 **Ultra-lightweight, pure-black (`#000000`) OLED monitor that enables OEM Game Booster Bypass Charging during mobile hotspot sessions.**
 
 [![Latest Release](https://img.shields.io/github/v/release/SathvaraYug21/HotspotGuard?label=release&color=00c853)](https://github.com/SathvaraYug21/HotspotGuard/releases/tag/v2.0)
@@ -179,9 +183,3 @@ If Android shows an "App not installed" / signature conflict error, uninstall **
 
 Yes — the app requests **zero permissions** in its manifest, contains zero third-party runtime dependencies, and is built transparently via [GitHub Actions](.github/workflows/build-apk.yml).
 </details>
-
----
-
-<p align="center">
-  <img src="assets/logo.svg" alt="Hotspot Guard App Logo" width="180" />
-</p>

@@ -45,7 +45,7 @@ Running a mobile hotspot for hours while charging heats up your battery and acce
 
 ---
 
-## Screenshots
+## Application InterFace
 
 | Active Bypass Monitor | Game Booster Overlay (Samsung) | Pure Blackout Mode (`#000000`) |
 | :---: | :---: | :---: |
